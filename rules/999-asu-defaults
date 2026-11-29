@@ -435,6 +435,9 @@ if pgrep "sshd" > /dev/null ; then
 	service sshd restart
 fi
 cp /etc/unbound/rpz.nlnetlabs.nl /var/lib/unbound/
+if pgrep "tailscale" > /dev/null ; then
+	tailscale up --accept-dns=false --ssh
+fi
 exit 0
 RCLOCAL
 cat > /root/hts << 'HTS'
