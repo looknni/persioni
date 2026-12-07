@@ -4,7 +4,7 @@
 ---
 ##### [Ventoy](https://www.ventoy.net/en/index.html) . [Tracker.deb](https://tracker.debian.org/pkg/linux) . [Cppreference](https://cppreference.com/) . [Firefox](https://ftp.mozilla.org/pub/fenix/)
 ---
-##### [Gnu-command](https://www.gnu.org/software/) . [Nftables](https://wiki.nftables.org/) . [ ? ](https://quickref.cn/) [Unbound-doc](https://unbound.docs.nlnetlabs.nl/en/latest/manpages/unbound.conf.html)
+##### [Gnu-command](https://www.gnu.org/software/) . [Nftables](https://wiki.nftables.org/) . [ ? ](https://quickref.cn/) [Unbound-doc](https://unbound.docs.nlnetlabs.nl/en/latest/manpages/unbound.conf.html) [searxng](https://docs.searxng.org) [startpage](https://startpage.pro)
 ---
 > - https://mirrors.tuna.tsinghua.edu.cn
 > - https://mirrors.aliyun.com
