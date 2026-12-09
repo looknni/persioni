@@ -18,9 +18,11 @@ nip=$(uci get network.lan.ipaddr|awk -F '/' '{print $1}')
 uci commit
 if [ -d "/etc/profile.d/" ] ; then
 	echo ${a} > /etc/profile.d/z99.sh
+	echo "alias logread='logread ; uptime ; free'a" >> /etc/profile.d/z99.sh
 else
 	mkdir /etc/profile.d
 	echo ${a} > /etc/profile.d/z99.sh
+	echo "alias logread='logread ; uptime ; free'a" >> /etc/profile.d/z99.sh
 fi
 unset a
 
