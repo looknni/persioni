@@ -434,10 +434,4 @@ export IM_MODULE_CLASSNAME=fcitx::QFcitxPlatformInputContext
 $(xrdb -load ~/.Xresources)
 export XDG_CONFIG_HOME=~/.config
 alias pgrep='pgrep -d " "'
-if [ ! -z ~/.cache/google-chrome/Default/Cache/Cache_Data/ ];then
-        rm -rf ~/.cache/google-chrome/Default/Cache/Cache_Data/*
-fi
-if ls .config/google-chrome/Default/.com.google.Chrome.* > /dev/null 2>&1;then
-        rm ~/.config/google-chrome/Default/.com.google.Chrome.*
-fi
 ```
