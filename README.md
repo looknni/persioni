@@ -306,7 +306,9 @@ umount -l /mnt/gentoo/dev{/shm,/pts,} ; reboot
 chmod o-rwxt /bin/su
 # /etc/sudoers
 username ALL=(root) /usr/bin/*, /usr/sbin/*, !/usr/bin/su, !/usr/bin/passwd
-
+# /etc/portage/profile/package.use.mask/llvm_targets
+llvm-core/llvm LLVM_TARGETS: AArch64 ARM AVR BPF Hexagon Lanai LoongArch MSP430 Mips NVPTX PowerPC RISCV SPIRV Sparc SystemZ VE WebAssembly XCore
+llvm-core/clang LLVM_TARGETS: AArch64 ARM AVR BPF Hexagon Lanai LoongArch MSP430 Mips NVPTX PowerPC RISCV SPIRV Sparc SystemZ VE WebAssembly XCore
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 ? mount -o remount,rw /
