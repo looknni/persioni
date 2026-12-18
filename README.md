@@ -257,12 +257,12 @@ mount --bind /dev /mnt/gentoo/dev
 mount --bind /run /mnt/gentoo/run
 mkdir -p /mnt/gentoo/sys/firmware/efi/efivars/
 mount --bind /sys/firmware/efi/efivars/ /mnt/gentoo/sys/firmware/efi/efivars/
+mount /dev/sda1 /efi
 
 chroot /mnt/gentoo /bin/bash
 emerge-webrsync # /var/db/repos/gentoo/
 emerge -av app-editors/vim app-shells/bash-completion x11-drivers/nvidia-drivers
 env-update && source /etc/profile && export PS1="(chroot) ${PS1}"
-mount /dev/sda1 /efi
 
 # /etc/portage/make.conf
 COMMON_FLAGS="-O2 -march=native -pipe"
