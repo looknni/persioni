@@ -266,7 +266,7 @@ COMMON_FLAGS="-O2 -march=native -pipe"
 MAKEOPTS="-j4"
 VIDEO_CARDS="nvidia"
 GRUB_PLATFORMS="efi-64"
-USE="verify-sig"
+USE="verify-sig symlink"
 
 echo -e "en_GB\nen_US\nzh_CN\nzh_HK" >> /etc/locale.gen
 locale-gen
