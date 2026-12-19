@@ -260,15 +260,20 @@ mount --bind /sys/firmware/efi/efivars/ /mnt/gentoo/sys/firmware/efi/efivars/
 mount /dev/sda1 /efi
 
 chroot /mnt/gentoo /bin/bash
-emerge-webrsync # /var/db/repos/gentoo/
-emerge -av app-editors/vim app-shells/bash-completion x11-drivers/nvidia-drivers
-env-update && source /etc/profile && export PS1="(chroot) ${PS1}"
 
 # /etc/portage/make.conf
 COMMON_FLAGS="-O2 -march=native -pipe"
 MAKEOPTS="-j4"
 VIDEO_CARDS="nvidia"
 GRUB_PLATFORMS="efi-64"
+USE="verify-sig"
+
+echo -e "en_GB\nen_US\nzh_CN\nzh_HK" >> /etc/locale.gen
+locale-gen
+
+emerge-webrsync # /var/db/repos/gentoo/
+emerge -av app-editors/vim app-shells/bash-completion
+env-update && source /etc/profile && export PS1="(chroot) ${PS1}"
 
 ln -sf /usr/share/zoneinfo/Europe/Brussels /etc/localtime
 
@@ -284,6 +289,7 @@ emerge --ask sys-kernel/linux-firmware sys-apps/pciutils sys-kernel/gentoo-sourc
 make defconfig ; make menuconfig # clean mrproper oldconfig
 # nouveau efi nf_tables exfat
 eselect kernel set linux-6.6.6 && make -j6 && make modules_install && make install && dracut --kver kernel.version
+emerge x11-drivers/nvidia-drivers
 
 # blkid mount
 UUID=? / ext4 rw,noatime 0 1
@@ -417,10 +423,11 @@ make download -j4;make -j4 V=s
 # tailscale up --auth-key=tskey-xxxxxxxxxxxx
 ```
 ##### find / \( -path /proc -o -path /run \) -prune -o -type l ! -exec test -e {} \; -print
+##### pkill -KILL --terminal tty99
 ``` 
 PS1='\[\e[0;37m\]\l \[\e[0;32m\]\A \[\e[1;95m\]\W \[\e[1;33m\]\$ \[\e[0m\]'
 alias ip='ip -s -s -h'
-export LC_TIME="de_DE.UTF-8" # zh_CN zh_HK.UTF-8 en_GB.UTF-8 en_AU.UTF-8
+export LC_TIME="en_GB.UTF-8"
 export LESS_TERMCAP_mb=$'\E[01;35m'
 export LESS_TERMCAP_md=$'\E[01;35m'
 export LESS_TERMCAP_me=$'\E[0m'
