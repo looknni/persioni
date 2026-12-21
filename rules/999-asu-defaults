@@ -18,11 +18,9 @@ nip=$(uci get network.lan.ipaddr|awk -F '/' '{print $1}')
 uci commit
 if [ -d "/etc/profile.d/" ] ; then
 	echo ${a} > /etc/profile.d/z99.sh
-	echo "alias logread='logread ; uptime ; free'a" >> /etc/profile.d/z99.sh
 else
 	mkdir /etc/profile.d
 	echo ${a} > /etc/profile.d/z99.sh
-	echo "alias logread='logread ; uptime ; free'a" >> /etc/profile.d/z99.sh
 fi
 unset a
 
@@ -193,10 +191,6 @@ if $(grep -q "^openssl-util " /tmp/installed.opkg /tmp/installed.apk) ; then
 fi
 if $(grep -qE "^odhcpd |^odhcpd-2" /tmp/installed.opkg /tmp/installed.apk) ; then
 	odhcpdxx
-fi
-if $(grep -q '^luci-theme-footstrap' /tmp/installed.opkg /tmp/installed.apk) ; then
-	uci set luci.main.mediaurlbase='/luci-static/footstrap'
-	uci commit luci
 fi
 
 mv /etc/unbound/unbound.conf /tmp/
