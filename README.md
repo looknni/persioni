@@ -289,7 +289,7 @@ emerge --ask sys-kernel/linux-firmware sys-apps/pciutils sys-kernel/gentoo-sourc
 make defconfig ; make menuconfig # clean mrproper oldconfig
 # nouveau efi nf_tables exfat
 eselect kernel set linux-6.6.6 && make -j6 && make modules_install && make install && dracut --kver kernel.version
-emerge x11-drivers/nvidia-drivers
+emerge x11-drivers/nvidia-drivers sys-firmware/intel-microcode
 
 # blkid mount
 UUID=? / ext4 rw,noatime 0 1
