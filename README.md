@@ -278,13 +278,13 @@ env-update && source /etc/profile && export PS1="(chroot) ${PS1}"
 ln -sf /usr/share/zoneinfo/Europe/Brussels /etc/localtime
 
 # /etc/portage/package.use/zz-autounmask
-sys-kernel/installkernel -systemd
+(sys-kernel/installkernel -systemd dracut uki ukify ; sys-apps/systemd-utils boot ukify kernel-install ; echo 'root=partuuid=uuid rd.auto=1' | tee /etc/kernel/cmdline ; cp /usr/src/linux/arch/x86/boot/bzImage /boot/vmlinuz-$(uname -r) ) or (sys-kernel/installkernel -systemd)
 
 # touch /etc/portage/package.accept_keywords/zzz_autounmask
 emerge sys-kernel/linux-firmware --autounmask-write --autounmask
 etc-update # dispatch-conf # revdep-rebuild -p
 
-emerge --ask sys-kernel/linux-firmware sys-apps/pciutils sys-kernel/gentoo-sources sys-kernel/installkernel sys-kernel/dracut app-portage/gentoolkit media-sound/alsa-utils sys-apps/dbus net-misc/dhcp x11-apps/xset sys-boot/os-prober sys-boot/grub sys-boot/efibootmgr
+emerge --ask sys-kernel/linux-firmware sys-apps/pciutils sys-kernel/gentoo-sources sys-kernel/installkernel sys-kernel/dracut app-portage/gentoolkit media-sound/alsa-utils sys-apps/dbus net-misc/dhcpcd x11-apps/xset sys-boot/os-prober sys-boot/grub sys-boot/efibootmgr
 # /etc/dracut.conf : i18n_vars="LANG=en_US.UTF-8 KEYTABLE=us"
 make defconfig ; make menuconfig # clean mrproper oldconfig
 # nouveau efi nf_tables exfat
@@ -436,11 +436,11 @@ export LESS_TERMCAP_so=$'\E[01;37;42m'
 export LESS_TERMCAP_ue=$'\E[0m'
 export LESS_TERMCAP_us=$'\E[01;32m'
 
-export XMODIFIERS=@im=fcitx
-export GTK_IM_MODULE=fcitx
+export XMODIFIERS=@im=fcitx5
+export GTK_IM_MODULE=fcitx5
 export QT_QPA_PLATFORM=xcb
-export QT_IM_MODULE=fcitx
-export IM_MODULE_CLASSNAME=fcitx::QFcitxPlatformInputContext
+export QT_IM_MODULE=fcitx5
+export IM_MODULE_CLASSNAME=fcitx5::QFcitxPlatformInputContext
 $(xrdb -load ~/.Xresources)
 export XDG_CONFIG_HOME=~/.config
 alias pgrep='pgrep -d " "'
