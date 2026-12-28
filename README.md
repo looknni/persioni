@@ -278,7 +278,7 @@ env-update && source /etc/profile && export PS1="(chroot) ${PS1}"
 ln -sf /usr/share/zoneinfo/Europe/Brussels /etc/localtime
 
 # /etc/portage/package.use/zz-autounmask
-(sys-kernel/installkernel -systemd dracut uki ukify ; sys-apps/systemd-utils boot ukify kernel-install ; echo 'root=partuuid=uuid rd.auto=1' | tee /etc/kernel/cmdline ; cp /usr/src/linux/arch/x86/boot/bzImage /boot/vmlinuz-$(uname -r) ) or (sys-kernel/installkernel -systemd)
+sys-kernel/installkernel -systemd
 
 # touch /etc/portage/package.accept_keywords/zzz_autounmask
 emerge sys-kernel/linux-firmware --autounmask-write --autounmask
