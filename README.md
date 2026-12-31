@@ -249,6 +249,7 @@ cd /mn/gentoo ; tar xpvf stage3-*.tar.xz --xattrs-include='*.*' --numeric-owner
 
 mirrorselect -i -o >> etc/portage/make.conf
 cp -r usr/share/portage/config/repos.conf etc/portage/repos.conf/gentoo.conf
+echo -e "verify-signature = true\nlocation = /var/cache/binhost/gentoo" >> /etc/portage/binrepos.conf/gentoobinhost.conf
 cp -L /etc/resolv.conf etc/
 
 mount --types proc /proc /mnt/gentoo/proc
@@ -267,6 +268,7 @@ MAKEOPTS="-j4"
 VIDEO_CARDS="nvidia"
 GRUB_PLATFORMS="efi-64"
 USE="verify-sig symlink"
+FEATURES="${FEATURES} binpkg-request-signature"
 
 echo -e "en_GB\nen_US\nzh_CN\nzh_HK" >> /etc/locale.gen
 locale-gen
