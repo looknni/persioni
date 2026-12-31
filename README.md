@@ -248,7 +248,6 @@ mount /dev/sda3 /mnt/gentoo
 cd /mn/gentoo ; tar xpvf stage3-*.tar.xz --xattrs-include='*.*' --numeric-owner
 
 mirrorselect -i -o >> etc/portage/make.conf
-cp -r usr/share/portage/config/repos.conf etc/portage/repos.conf/gentoo.conf
 echo -e "verify-signature = true\nlocation = /var/cache/binhost/gentoo" >> /etc/portage/binrepos.conf/gentoobinhost.conf
 cp -L /etc/resolv.conf etc/
 
@@ -289,9 +288,8 @@ etc-update # dispatch-conf # revdep-rebuild -p
 emerge --ask --getbinpkg sys-kernel/linux-firmware sys-apps/pciutils sys-kernel/gentoo-sources sys-kernel/installkernel sys-kernel/dracut app-portage/gentoolkit media-sound/alsa-utils sys-apps/dbus net-misc/dhcpcd x11-apps/xset sys-boot/os-prober sys-boot/grub sys-boot/efibootmgr
 # /etc/dracut.conf : i18n_vars="LANG=en_US.UTF-8 KEYTABLE=us"
 make defconfig ; make menuconfig # clean mrproper oldconfig
-# nouveau efi nf_tables exfat
 eselect kernel set linux-6.6.6 && make -j6 && make modules_install && make install && dracut --kver kernel.version
-emerge --getbinpkg x11-drivers/nvidia-drivers sys-firmware/intel-microcode
+emerge --getbinpkg x11-drivers/nvidia-drivers sys-firmware/intel-microcode x11-base/xorg-server
 
 # blkid mount
 UUID=? / ext4 rw,noatime 0 1
@@ -303,10 +301,7 @@ grub-install --target x86_64-efi --efi-directory /boot/efi --recheck
 grub-install --target x86_64-efi --efi-directory /boot/efi --recheck --removable
 ? grub-install /dev/sda
 grub-mkconfig -o /boot/grub/grub.cfg
-mount -o remount,rw -t efivarfs efivarfs /sys/firmware/efi/efivars/
 
-useradd -m name
-passwd name
 useradd -m -G audio,video username
 passwd username
 umount -l /mnt/gentoo/dev{/shm,/pts,} ; reboot
