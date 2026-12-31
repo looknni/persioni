@@ -274,7 +274,7 @@ echo -e "en_GB\nen_US\nzh_CN\nzh_HK" >> /etc/locale.gen
 locale-gen
 
 emerge-webrsync # /var/db/repos/gentoo/
-emerge -av app-editors/vim app-shells/bash-completion
+emerge -av --getbinpkg app-editors/vim app-shells/bash-completion
 env-update && source /etc/profile && export PS1="(chroot) ${PS1}"
 
 ln -sf /usr/share/zoneinfo/Europe/Brussels /etc/localtime
@@ -283,15 +283,15 @@ ln -sf /usr/share/zoneinfo/Europe/Brussels /etc/localtime
 sys-kernel/installkernel -systemd
 
 # touch /etc/portage/package.accept_keywords/zzz_autounmask
-emerge sys-kernel/linux-firmware --autounmask-write --autounmask
+emerge --getbinpkg sys-kernel/linux-firmware --autounmask-write --autounmask
 etc-update # dispatch-conf # revdep-rebuild -p
 
-emerge --ask sys-kernel/linux-firmware sys-apps/pciutils sys-kernel/gentoo-sources sys-kernel/installkernel sys-kernel/dracut app-portage/gentoolkit media-sound/alsa-utils sys-apps/dbus net-misc/dhcpcd x11-apps/xset sys-boot/os-prober sys-boot/grub sys-boot/efibootmgr
+emerge --ask --getbinpkg sys-kernel/linux-firmware sys-apps/pciutils sys-kernel/gentoo-sources sys-kernel/installkernel sys-kernel/dracut app-portage/gentoolkit media-sound/alsa-utils sys-apps/dbus net-misc/dhcpcd x11-apps/xset sys-boot/os-prober sys-boot/grub sys-boot/efibootmgr
 # /etc/dracut.conf : i18n_vars="LANG=en_US.UTF-8 KEYTABLE=us"
 make defconfig ; make menuconfig # clean mrproper oldconfig
 # nouveau efi nf_tables exfat
 eselect kernel set linux-6.6.6 && make -j6 && make modules_install && make install && dracut --kver kernel.version
-emerge x11-drivers/nvidia-drivers sys-firmware/intel-microcode
+emerge --getbinpkg x11-drivers/nvidia-drivers sys-firmware/intel-microcode
 
 # blkid mount
 UUID=? / ext4 rw,noatime 0 1
@@ -320,7 +320,7 @@ llvm-core/clang LLVM_TARGETS: AArch64 ARM AVR BPF Hexagon Lanai LoongArch MSP430
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 ? mount -o remount,rw /
-? emerge -avuDN @system # /var/cache/distfiles/
+? emerge -avuDN --getbinpkg @world # /var/cache/distfiles/
 ? net-analyzer/wireshark app-admin/ccze media-gfx/flameshot media-fonts/wqy-zenhei net-dns/bind-tools net-firewall/nftables sys-process/lsof net-wireless/iw sys-fs/exfat-utils sys-fs/dosfstools
 
 # /etc/portage/package.mask/zz-mask
@@ -367,7 +367,7 @@ DHCP=yes
 /etc/dhcpcd.conf interface eth0
 
 ##### s OLD ####
-emerge --ask app-admin/syslog-ng # /usr/share/doc/netifrc-<version_number>/net.example.bz2 #openrc
+emerge --ask --getbinpkg app-admin/syslog-ng # /usr/share/doc/netifrc-<version_number>/net.example.bz2 #openrc
 # Note: DHCP is the default behavior if /etc/conf.d/net is empty or missing
 modules="dhclient"
 config_eth0="dhcp"
@@ -402,7 +402,7 @@ vm.min_free_kbytes=100000
 ? efibootmgr -b 0002 -B
 
 # wayland # dbus-run-session sway --unsupported-gpu
-emerge -av gui-wm/sway gui-apps/foot gui-apps/wmenu
+emerge -av --getbinpkg gui-wm/sway gui-apps/foot gui-apps/wmenu
 ```
 ## ~~[Openwrt](https://lxr.openwrt.org/)~~
 ```
