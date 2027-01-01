@@ -304,6 +304,7 @@ grub-mkconfig -o /boot/grub/grub.cfg
 
 useradd -m -G audio,video username
 passwd username
+rc-update add elogind default
 umount -l /mnt/gentoo/dev{/shm,/pts,} ; reboot
 
 chmod o-rwxt /bin/su
