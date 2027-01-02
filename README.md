@@ -328,7 +328,7 @@ app-containers/docker
 #dev-lang/php cgi apache2 fpm
 
 # /etc/default/grub
-GRUB_DISABLE_OS_PROBER=false
+#GRUB_DISABLE_OS_PROBER=false
 GRUB_DEFAULT=saved
 GRUB_SAVEDEFAULT=true
 GRUB_CMDLINE_LINUX="video=1366x768" # /etc/modprobe.d/blacklist-nouveau.conf blacklist nouveau
